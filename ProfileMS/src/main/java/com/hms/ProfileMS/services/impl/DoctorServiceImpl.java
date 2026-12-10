@@ -28,4 +28,13 @@ public class DoctorServiceImpl implements DoctorService {
     public DoctorDTO getDoctorById(UUID doctorId) throws HmsException {
         return doctorRepository.findById(doctorId).orElseThrow(() -> new HmsException("DOCTOR_NOT_FOUND")).toDTO();
     }
+
+    @Override
+    public DoctorDTO updateDoctorDetails(DoctorDTO doctorDTO) throws HmsException {
+        DoctorDTO updatedDoctorDetails = null;
+        if(doctorRepository.findById(doctorDTO.getUserId()).isPresent()) {
+             updatedDoctorDetails = doctorRepository.save(doctorDTO.toEntity()).toDTO();
+        } else throw new HmsException("DOCTOR_NOT_FOUND");
+        return updatedDoctorDetails;
+    }
 }

@@ -31,4 +31,9 @@ public class PatientController {
         return new ResponseEntity(patientService.addPatient(patientDTO), HttpStatus.CREATED);
     }
 
+    @PutMapping("/updatePatientDetails")
+    public ResponseEntity<?> updateDoctorDetails(@RequestBody PatientDTO patientDTO) throws HmsException {
+        return new ResponseEntity<>(patientService.udpatePatient(patientDTO), HttpStatus.OK);
+    }
+
 }

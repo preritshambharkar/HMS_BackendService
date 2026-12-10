@@ -34,12 +34,17 @@ public class DoctorController {
     private DoctorService doctorService;
 
     @GetMapping("/getDoctor")
-    public ResponseEntity<?> getPatient(@PathVariable UUID doctorUUID) throws HmsException {
+    public ResponseEntity<?> getDoctor(@PathVariable UUID doctorUUID) throws HmsException {
         return new ResponseEntity(doctorService.getDoctorById(doctorUUID), HttpStatus.OK);
     }
 
     @PostMapping("/addDoctor")
-    public ResponseEntity<?> createPatient(@RequestBody DoctorDTO doctorDTO) throws HmsException {
+    public ResponseEntity<?> createDoctor(@RequestBody DoctorDTO doctorDTO) throws HmsException {
         return new ResponseEntity(doctorService.addDoctor(doctorDTO), HttpStatus.CREATED);
+    }
+
+    @PutMapping
+    public ResponseEntity<?> updatePatientDetails(@RequestBody DoctorDTO doctorDTO) throws HmsException {
+        return new ResponseEntity(doctorService.updateDoctorDetails(doctorDTO), HttpStatus.OK);
     }
 }

@@ -28,4 +28,13 @@ public class PatientServiceImpl implements PatientService {
     public PatientDTO getPatientById(UUID patientId) throws HmsException {
         return patientRepository.findById(patientId).orElseThrow(() -> new HmsException("PATIENT_NOT_FOUND")).toDTO();
     }
+
+    @Override
+    public PatientDTO udpatePatient(PatientDTO patientDTO) throws HmsException {
+        PatientDTO updatedPatientDetails = null;
+        if(patientRepository.findById(patientDTO.getUserId()).isPresent()) {
+            updatedPatientDetails = patientRepository.save(patientDTO.toEntity()).toDTO();
+        } else throw new HmsException("PATIENT_NOT_FOUND");
+        return updatedPatientDetails;
+    }
 }

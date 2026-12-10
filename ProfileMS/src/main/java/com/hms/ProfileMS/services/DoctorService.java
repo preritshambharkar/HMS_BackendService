@@ -8,4 +8,5 @@ import java.util.UUID;
 public interface DoctorService {
     public UUID addDoctor(DoctorDTO doctorDTO) throws HmsException;
     public DoctorDTO getDoctorById(UUID doctorId) throws HmsException;
+    public DoctorDTO updateDoctorDetails(DoctorDTO doctorDTO) throws HmsException;
 }
