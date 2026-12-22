@@ -24,7 +24,7 @@ public class ProfileService {
                     .block();
         } else if(userDTO.getRoles().equals(Roles.PATIENT_ROLES)) {
             return webBuilder.build().post()
-                    .uri("http://localhost:8082/v1/profile/doctor/addDoctor").bodyValue(userDTO)
+                    .uri("http://localhost:8082/v1/profile/patient/addPatient").bodyValue(userDTO)
                     .retrieve()
                     .bodyToMono(UUID.class)
                     .block();

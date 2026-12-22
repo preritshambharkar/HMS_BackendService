@@ -15,14 +15,16 @@ public class CustomUserDetails implements UserDetails {
     private UUID id;
     private String roles;
     private String email;
+    private UUID profileId;
     private Collection<? extends GrantedAuthority> authorities;
 
-    public CustomUserDetails(String username, String password, UUID id, String roles, String email, Collection<? extends GrantedAuthority> authorities) {
+    public CustomUserDetails(String username, String password, UUID id, String roles, String email, UUID profileId, Collection<? extends GrantedAuthority> authorities) {
         this.username = username;
         this.password = password;
         this.id = id;
         this.roles = roles;
         this.email = email;
+        this.profileId = profileId;
         this.authorities = authorities;
     }
 
@@ -74,6 +76,14 @@ public class CustomUserDetails implements UserDetails {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public UUID getProfileId() {
+        return profileId;
+    }
+
+    public void setProfileId(UUID profileId) {
+        this.profileId = profileId;
     }
 
     public void setAuthorities(Collection<? extends GrantedAuthority> authorities) {
