@@ -23,6 +23,12 @@ spring:
                 - Path=/v1/user/**
               filters:
                 - JwtAuthenticationFilter
+            - id: ProfileMS
+              uri: lb://ProfileMS
+              predicates:
+                - Path=/v1/profile/patient/**,/v1/profile/doctor/**
+              filters:
+                - JwtAuthenticationFilter
           default-filters:
             - DedupeResponseHeader=Access-Control-Allow-Origin RETAIN_UNIQUE
           globalcors:
