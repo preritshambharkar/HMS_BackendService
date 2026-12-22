@@ -21,7 +21,7 @@ public class PatientController {
     @Autowired
     private PatientService patientService;
 
-    @GetMapping("/getPatient")
+    @GetMapping("/getPatient/{patientUUID}")
     public ResponseEntity<?> getPatient(@PathVariable UUID patientUUID) throws HmsException {
         return new ResponseEntity(patientService.getPatientById(patientUUID), HttpStatus.OK);
     }

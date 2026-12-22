@@ -21,7 +21,7 @@ public class CustomUserDetailService implements UserDetailsService {
         try {
             UserDTO userDTO = userServices.getUserByUserNameOrEmail(email);
             System.out.println(userDTO);
-            return new CustomUserDetails(userDTO.getName(), userDTO.getPassword(), userDTO.getUserId(), userDTO.getRoles().getVal(), userDTO.getEmail(), null);
+            return new CustomUserDetails(userDTO.getName(), userDTO.getPassword(), userDTO.getUserId(), userDTO.getRoles().getVal(), userDTO.getEmail(), userDTO.getProfileId(),null);
         } catch (Exception e) {
             throw new HmsException("Not able to find user " + e.getMessage());
         }
