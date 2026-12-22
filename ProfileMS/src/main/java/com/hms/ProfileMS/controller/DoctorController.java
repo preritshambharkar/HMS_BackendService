@@ -33,7 +33,7 @@ public class DoctorController {
     @Autowired
     private DoctorService doctorService;
 
-    @GetMapping("/getDoctor")
+    @GetMapping("/getPatient/{patientUUID}")
     public ResponseEntity<?> getDoctor(@PathVariable UUID doctorUUID) throws HmsException {
         return new ResponseEntity(doctorService.getDoctorById(doctorUUID), HttpStatus.OK);
     }
@@ -43,7 +43,7 @@ public class DoctorController {
         return new ResponseEntity(doctorService.addDoctor(doctorDTO), HttpStatus.CREATED);
     }
 
-    @PutMapping
+    @PutMapping("/updatePatientDetails")
     public ResponseEntity<?> updatePatientDetails(@RequestBody DoctorDTO doctorDTO) throws HmsException {
         return new ResponseEntity(doctorService.updateDoctorDetails(doctorDTO), HttpStatus.OK);
     }
