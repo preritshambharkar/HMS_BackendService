@@ -25,6 +25,7 @@ public class JwtService {
         claims.put("roles", customUserDetails.getRoles());
         claims.put("email", customUserDetails.getEmail());
         claims.put("username", customUserDetails.getUsername());
+        claims.put("profileId", customUserDetails.getProfileId());
         return createToken(claims, customUserDetails.getUsername());
     }
 

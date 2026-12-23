@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useSelector } from 'react-redux';
 import {
     Avatar,
@@ -41,22 +41,27 @@ const PatientProfilePage = () => {
         name: "Rahul Sharma",
         phone: "9876543210",
         email: "rahul@example.com",
-        dateOfBirth: "1998-08-12",
+        dateOfBirth: "1999-11-06",
         roles: "ROLE_PATIENT",
         address: "Mumbai, Maharashtra, India",
         aadharNo: "123456789012",
         bloodGroup: "O_POSITIVE",
-        allergies: ["Penicillin"],
+        allergies: ["Penicillin", "Suger"],
         chronicalDisease: ["None"],
     };
     const user = useSelector((state: any) => state.user);
     const [editInfo, setEditInfo] = useState(true);
-    const [patient, setPatient] = useState(initialPatient);
+    const [patient, setPatient] = useState<any>(initialPatient);
+    useEffect(() =>{
+    getPatientProfileDetails()
+        .then((data) => {setPatient(data)})
+        .catch((error: any) => {throw error});
+    },[]);
 
     const [errors, setErrors] = useState<Record<string, string | null>>({});
 
     const handleChange = (field: string, value: string | string[] | null) => {
-        setPatient((prev) => ({
+        setPatient((prev: any) => ({
             ...prev,
             [field]: value,
         }));
@@ -119,7 +124,7 @@ const PatientProfilePage = () => {
         setErrors({});
     };
 
-    const formatDate = (value) =>
+    const formatDate = (value: string) =>
         new Date(value).toLocaleDateString("en-IN", {
             day: "2-digit",
             month: "long",
