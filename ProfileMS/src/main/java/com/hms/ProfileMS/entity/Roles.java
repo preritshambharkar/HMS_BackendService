@@ -1,9 +1,10 @@
 package com.hms.ProfileMS.entity;
 
 public enum Roles {
-    PATIENT_ROLES("PATIENT_ROLES", "PATIENT_ROLES"),
+
+    ADMIN("ADMIN", "ADMIN"),
     DOCTOR_ROLES("DOCTOR_ROLES","DOCTOR_ROLES"),
-    ADMIN("ADMIN", "ADMIN");
+    PATIENT_ROLES("PATIENT_ROLES", "PATIENT_ROLES");
 
     private String roles;
     private String val;

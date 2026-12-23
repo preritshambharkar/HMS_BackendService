@@ -23,7 +23,7 @@ const RegisterPage = () => {
             email: email,
             password: password,
             phone: phone,
-            dob: dob,
+            dateOfBirth: dob,
             roles: activeRole
         };
         console.log("form submitted and values entered" + JSON.stringify(values));
