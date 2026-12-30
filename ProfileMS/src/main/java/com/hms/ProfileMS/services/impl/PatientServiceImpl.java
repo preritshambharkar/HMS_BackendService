@@ -21,7 +21,7 @@ public class PatientServiceImpl implements PatientService {
                 || (patient.getAadharNo() != null && patientRepository.findByAadharNo(patient.getAadharNo()).isPresent())) {
             throw new HmsException("PATIENT_ALREADY_EXISTS");
         }
-        return patientRepository.save(patient.toEntity()).getUserId();
+        return patientRepository.save(patient.toEntity()).getPatientId();
     }
 
     @Override
@@ -32,7 +32,7 @@ public class PatientServiceImpl implements PatientService {
     @Override
     public PatientDTO udpatePatient(PatientDTO patientDTO) throws HmsException {
         PatientDTO updatedPatientDetails = null;
-        if(patientRepository.findById(patientDTO.getUserId()).isPresent()) {
+        if(patientRepository.findById(patientDTO.getPatientId()).isPresent()) {
             updatedPatientDetails = patientRepository.save(patientDTO.toEntity()).toDTO();
         } else throw new HmsException("PATIENT_NOT_FOUND");
         return updatedPatientDetails;

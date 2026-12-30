@@ -18,7 +18,7 @@ import {
 } from "@mantine/core";
 import { DateInput, DatePickerInput } from "@mantine/dates";
 import { bloodGroups } from '../../data/Data';
-
+import { getPatientProfileDetails, updatePatientProfileDetails } from "../../services/PatientProfileService";
 import {
     IconUser,
     IconPhone,
@@ -33,18 +33,19 @@ import {
     IconDeviceFloppy,
     IconX,
 } from "@tabler/icons-react";
+import { errorNotification, successNotification } from '../../utility/NotificationUtil';
 
 const PatientProfilePage = () => {
 
     const initialPatient = {
         userId: "8a12f9d0-91c2-4b10-a8f1-23d01e8f21c",
-        name: "Rahul Sharma",
+        name: "Prerit Shambharkar",
         phone: "9876543210",
-        email: "rahul@example.com",
+        email: "preritshambharkar1999@gmail.com",
         dateOfBirth: "1999-11-06",
-        roles: "ROLE_PATIENT",
-        address: "Mumbai, Maharashtra, India",
-        aadharNo: "123456789012",
+        roles: "ROLE_ADMIN",
+        address: "Janta colony, Gudhiyari, Raipur, Chhattisgarh.",
+        aadharNo: "7470822121",
         bloodGroup: "O_POSITIVE",
         allergies: ["Penicillin", "Suger"],
         chronicalDisease: ["None"],
@@ -52,10 +53,14 @@ const PatientProfilePage = () => {
     const user = useSelector((state: any) => state.user);
     const [editInfo, setEditInfo] = useState(true);
     const [patient, setPatient] = useState<any>(initialPatient);
+    const [oldDetails, setOldDetails] = useState<any>(initialPatient);
     useEffect(() =>{
-    getPatientProfileDetails()
-        .then((data) => {setPatient(data)})
-        .catch((error: any) => {throw error});
+        getPatientProfileDetails(user.profileId)
+            .then((data) => {
+                setPatient(data);
+                setOldDetails(data);
+            })
+            .catch((error: any) => {throw error});
     },[]);
 
     const [errors, setErrors] = useState<Record<string, string | null>>({});
@@ -104,19 +109,50 @@ const PatientProfilePage = () => {
         return Object.keys(newErrors).length === 0;
     };
 
-    const handleSubmit = (event: { preventDefault: () => void; }) => {
+    const handleSubmit = async (event: { preventDefault: () => void; }) => {
         event.preventDefault();
+        // if (!validateForm()) return;
+        // const updatedPatient = {
+        //     ...patient,
+        //     dateOfBirth: patient.dateOfBirth,
+        //     aadharNo: patient.aadharNo,
+        //     address: patient.address,
+        //     bloodGroup: patient.bloodGroup,
+        // };
+        // console.log("Updated Patient:", updatedPatient);
+        // updatePatientProfileDetails(updatedPatient)
+        //     .then()
+        //     .catch((error) => {
+        //         console.log('error is ' + error);
+        //         errorNotification(error.response.data.errorMessage)});
+        //         setPatient(patient);
 
-        if (!validateForm()) return;
-
+        const userDetails = JSON.parse(localStorage.getItem('userDetails') ?? '{}');
+        console.log("patient = "+ JSON.stringify(patient));
         const updatedPatient = {
-            ...patient,
+            patientId: userDetails.profileId,
+            name: oldDetails.name,
+            phone: oldDetails.phone,
+            email: oldDetails.email,
             dateOfBirth: patient.dateOfBirth,
+            address: patient.address,
+            aadharNo: patient.aadharNo,
+            bloodGroup: patient.bloodGroup,
         };
 
-        console.log("Updated Patient:", updatedPatient);
-
-        alert("Patient details updated successfully!");
+        try {
+            const savedPatient = await updatePatientProfileDetails(updatedPatient);
+            setPatient({
+                ...savedPatient
+            });
+            successNotification("Patient details updated successfully.");
+            setEditInfo(true);
+        } catch (error: any) {
+            errorNotification(
+                error?.response?.data?.errorMessage ?? error?.message ?? "Unable to update patient details."
+            );
+        }
+        setEditInfo(true);
     };
 
     const handleReset = () => {
@@ -161,10 +197,6 @@ const PatientProfilePage = () => {
         );
     }
 
-    function dayjs(value: Date) {
-        throw new Error('Function not implemented.');
-    }
-
     return (
         <div>
             <div className='p-2'>
@@ -178,11 +210,11 @@ const PatientProfilePage = () => {
                             <p className='mb-1'>{user?.phone}</p>
                             <Group mt="sm" gap="xs">
                                 <Badge color="teal" variant="light">
-                                    {formatBloodGroup(patient.bloodGroup)}
+                                    {formatBloodGroup(patient.bloodGroup??'-')}
                                 </Badge>
 
                                 <Badge color="gray" variant="light">
-                                    {patient.roles.replace("ROLE_", "")}
+                                    {patient.roles?.replace("ROLE_", "")}
                                 </Badge>
                             </Group>
                         </div>
@@ -209,35 +241,35 @@ const PatientProfilePage = () => {
                                                     <InfoItem
                                                         icon={IconPhone}
                                                         label="Phone Number"
-                                                        value={patient.phone}
+                                                        value={patient.phone??'-'}
                                                     />
                                                 </Grid.Col>
                                                 <Grid.Col span={{ base: 12, sm: 6 }}>
                                                     <InfoItem
                                                         icon={IconMail}
                                                         label="Email Address"
-                                                        value={patient.email}
+                                                        value={patient.email??'-'}
                                                     />
                                                 </Grid.Col>
                                                 <Grid.Col span={{ base: 12, sm: 6 }}>
                                                     <InfoItem
                                                         icon={IconCalendar}
                                                         label="Date of Birth"
-                                                        value={formatDate(patient.dateOfBirth)}
+                                                        value={formatDate(patient.dateOfBirth??'-')}
                                                     />
                                                 </Grid.Col>
                                                 <Grid.Col span={{ base: 12, sm: 6 }}>
                                                     <InfoItem
                                                         icon={IconMapPin}
                                                         label="Address"
-                                                        value={patient.address}
+                                                        value={patient.address??'-'}
                                                     />
                                                 </Grid.Col>
                                                 <Grid.Col span={{ base: 12, sm: 6 }}>
                                                     <InfoItem
                                                         icon={IconId}
                                                         label="Aadhar Number"
-                                                        value={`XXXX-XXXX-${patient.aadharNo.slice(-4)}`}
+                                                        value={`XXXX-XXXX-${patient.aadharNo??'-'.slice(-4)}`}
                                                     />
                                                 </Grid.Col>
                                             </Grid>
@@ -251,21 +283,21 @@ const PatientProfilePage = () => {
                                                     <InfoItem
                                                         icon={IconDroplet}
                                                         label="Blood Group"
-                                                        value={formatBloodGroup(patient.bloodGroup)}
+                                                        value={formatBloodGroup(patient.bloodGroup??'-')}
                                                     />
                                                 </Grid.Col>
                                                 <Grid.Col span={{ base: 12, sm: 6 }}>
                                                     <InfoItem
                                                         icon={IconAlertCircle}
                                                         label="Allergies"
-                                                        value={patient.allergies.join(", ")}
+                                                        value={patient.allergies?.join(", ")}
                                                     />
                                                 </Grid.Col>
                                                 <Grid.Col span={{ base: 12, sm: 6 }}>
                                                     <InfoItem
                                                         icon={IconHeartbeat}
                                                         label="Chronic Disease"
-                                                        value={patient.chronicalDisease.join(", ")}
+                                                        value={patient.chronicalDisease?.join(", ")}
                                                     />
                                                 </Grid.Col>
                                             </Grid>
@@ -305,7 +337,7 @@ const PatientProfilePage = () => {
                                                                     label="Full Name"
                                                                     placeholder="Enter full name"
                                                                     leftSection={<IconUser size={16} />}
-                                                                    value={patient.name}
+                                                                    value={patient.name ?? ""}
                                                                     onChange={(e) =>
                                                                         handleChange("name", e.currentTarget.value)
                                                                     }
@@ -319,7 +351,7 @@ const PatientProfilePage = () => {
                                                                     label="Phone Number"
                                                                     placeholder="Enter phone number"
                                                                     leftSection={<IconPhone size={16} />}
-                                                                    value={patient.phone}
+                                                                    value={patient.phone ?? ""}
                                                                     maxLength={10}
                                                                     onChange={(e) =>
                                                                         handleChange(
@@ -339,7 +371,7 @@ const PatientProfilePage = () => {
                                                                     leftSection={<IconCalendar size={16} />}
                                                                     value={
                                                                         patient.dateOfBirth
-                                                                            ? new Date(patient.dateOfBirth + "T00:00:00")
+                                                                            ? new Date(patient.dateOfBirth??'-' + "T00:00:00")
                                                                             : null
                                                                     }
                                                                     onChange={(value) =>
@@ -362,7 +394,7 @@ const PatientProfilePage = () => {
                                                                     label="Aadhar Number"
                                                                     placeholder="Enter 12-digit Aadhar number"
                                                                     leftSection={<IconId size={16} />}
-                                                                    value={patient.aadharNo}
+                                                                    value={patient.aadharNo ?? ""}
                                                                     maxLength={12}
                                                                     onChange={(e) =>
                                                                         handleChange(
@@ -380,7 +412,7 @@ const PatientProfilePage = () => {
                                                                     label="Address"
                                                                     placeholder="Enter complete address"
                                                                     leftSection={<IconMapPin size={16} />}
-                                                                    value={patient.address}
+                                                                    value={patient.address ?? ""}
                                                                     onChange={(e) =>
                                                                         handleChange("address", e.currentTarget.value)
                                                                     }
@@ -425,7 +457,7 @@ const PatientProfilePage = () => {
                                                                     label="Allergies"
                                                                     placeholder="Enter allergies"
                                                                     leftSection={<IconAlertCircle size={16} />}
-                                                                    value={patient.allergies}
+                                                                    value={patient.allergies ?? []}
                                                                     onChange={(value) =>
                                                                         handleChange("allergies", value)
                                                                     }
@@ -436,11 +468,10 @@ const PatientProfilePage = () => {
                                                                 <TagsInput
                                                                     label="Chronic Disease"
                                                                     placeholder="Enter chronic disease details"
-                                                                    value={patient.chronicalDisease}
+                                                                    value={patient.chronicalDisease ?? []}
                                                                     onChange={(value) =>
                                                                         handleChange("chronicalDisease",value)
                                                                     }
-                                                                    minRows={2}
                                                                 />
                                                             </Grid.Col>
 
@@ -464,7 +495,6 @@ const PatientProfilePage = () => {
                                                             color="teal"
                                                             leftSection={<IconDeviceFloppy size={16} />}
                                                             type="submit"
-                                                            onClick={() => setEditInfo(true)}
                                                         >
                                                             Update Patient
                                                         </Button>

@@ -17,7 +17,7 @@ import java.util.UUID;
 @ToString
 public class PatientDTO {
 
-    private UUID userId;
+    private UUID patientId;
 
     private String name;
 
@@ -41,7 +41,7 @@ public class PatientDTO {
     private String chronicalDisease;
 
     public Patient toEntity() {
-        return new Patient(this.userId, this.name, this.phone, this.email, this.dateOfBirth, this.roles, this.address, this.aadharNo, this.bloodGroup,
+        return new Patient(this.patientId, this.name, this.phone, this.email, this.dateOfBirth, this.roles, this.address, this.aadharNo, this.bloodGroup,
                 this.allergies, this.chronicalDisease);
     }
 }
