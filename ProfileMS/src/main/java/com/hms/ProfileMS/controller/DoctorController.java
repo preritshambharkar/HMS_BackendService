@@ -1,10 +1,8 @@
 package com.hms.ProfileMS.controller;
 
 import com.hms.ProfileMS.dto.DoctorDTO;
-import com.hms.ProfileMS.dto.PatientDTO;
 import com.hms.ProfileMS.exception.HmsException;
 import com.hms.ProfileMS.services.DoctorService;
-import com.hms.ProfileMS.services.PatientService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,17 +10,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
-import com.hms.ProfileMS.dto.PatientDTO;
-import com.hms.ProfileMS.exception.HmsException;
-import com.hms.ProfileMS.services.PatientService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
-import org.springframework.http.ResponseEntity;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
 
-import java.util.UUID;
 
 @RestController
 @CrossOrigin

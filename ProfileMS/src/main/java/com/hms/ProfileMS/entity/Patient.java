@@ -22,8 +22,8 @@ public class Patient {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @JdbcTypeCode(SqlTypes.CHAR)
-    @Column(name = "userID", columnDefinition = "char(36)", length = 36, nullable = false, updatable = false)
-    private UUID userId;
+    @Column(name = "patientId", columnDefinition = "char(36)", length = 36, nullable = false, updatable = false)
+    private UUID patientId;
 
     @Column(name = "name")
     private String name;
@@ -56,7 +56,7 @@ public class Patient {
     private String chronicalDisease;
 
     public PatientDTO toDTO() {
-        return new PatientDTO(this.userId, this.name, this.phone, this.email, this.dateOfBirth, this.roles, this.address, this.aadharNo,
+        return new PatientDTO(this.patientId, this.name, this.phone, this.email, this.dateOfBirth, this.roles, this.address, this.aadharNo,
                 this.bloodGroup, this.allergies, this.chronicalDisease);
     }
 }
